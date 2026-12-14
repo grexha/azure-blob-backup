@@ -25,7 +25,7 @@ $delOlderDays=-3
 $azCopyLogDir=$env:USERPROFILE + "\.azcopy"
 
 ## Execute AzCopy and store return values
-$azlog = $AzCopyPath sync $source $dest --recursive
+$azlog = & $AzCopyPath sync $source $dest --recursive | Out-String
 
 ##send results as Mail
 foreach($rec in $recipients){
